@@ -11,7 +11,7 @@ import { FilterChips } from "@/components/portfolio/FilterChips";
 import { PosterGrid } from "@/components/portfolio/PosterGrid";
 import { ViewToggle, type ProjectView } from "@/components/portfolio/ViewToggle";
 import { WorkIndex } from "@/components/home/WorkIndex";
-import { portfolioProjects } from "@/data/portfolio";
+import { useProjects } from "@/lib/content";
 import { CreditsCTA } from "@/components/home/CreditsCTA";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -25,10 +25,12 @@ const Portfolio = () => {
     "Real projects, by category — the O Studio Innovations portfolio of film, content, events and technology work."
   );
 
+  const projects = useProjects();
+
   const filteredProjects = useMemo(() => {
-    if (category === "all") return portfolioProjects;
-    return portfolioProjects.filter((p) => p.categories.includes(category));
-  }, [category]);
+    if (category === "all") return projects;
+    return projects.filter((p) => p.categories.includes(category));
+  }, [projects, category]);
 
   // Deep-linkable filter: the value lives in ?category= ("all" clears it).
   const selectCategory = (value: string) =>

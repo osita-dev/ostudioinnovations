@@ -13,9 +13,10 @@ import { ReelVideo } from "@/cinema/media/ReelVideo";
 import { distances, durations, easings, stagger } from "@/cinema/motion/presets";
 import { discoveryOptions } from "@/data/discovery";
 import { getProjectMedia, getServiceMedia, media } from "@/data/media";
-import { serviceCategories } from "@/data/services";
-import { getIcon } from "@/lib/icons";
+import { useServices } from "@/lib/content";
+import { getIcon, iconMap } from "@/lib/icons";
 import type { useDiscovery } from "@/hooks/useDiscovery";
+import type { ServiceCategory } from "@/types";
 
 type DiscoveryState = ReturnType<typeof useDiscovery>;
 
@@ -25,13 +26,17 @@ const OPTION_ICONS: Record<string, LucideIcon> = Object.fromEntries(
   discoveryOptions.map((option) => [option.icon, getIcon(option.icon)]),
 );
 const SERVICE_ICONS: Record<string, LucideIcon> = Object.fromEntries(
-  serviceCategories.map((service) => [service.slug, getIcon(service.icon)]),
+  Object.keys(iconMap).map((name) => [name, getIcon(name)]),
 );
 
 // Each tile loops the still of its first recommended service; the "something
 // else" option has no category, so it falls back to the page's own poster.
-const tileAsset = (recommended: string[]) =>
-  (recommended[0] && getServiceMedia(recommended[0])) || media.pages.discover;
+const tileAsset = (recommended: string[], services: ServiceCategory[]) => {
+  const service = recommended[0]
+    ? services.find((entry) => entry.slug === recommended[0])
+    : undefined;
+  return (service && getServiceMedia(service)) || media.pages.discover;
+};
 
 export function ChoiceTiles({
   setSelectedId,
@@ -40,6 +45,7 @@ export function ChoiceTiles({
   exampleProject,
 }: DiscoveryState) {
   const { reducedMotion } = useCinema();
+  const services = useServices();
   const rise = reducedMotion ? 0 : distances.rise;
 
   // One vocabulary for both states: enter from below, leave with a small
@@ -82,7 +88,7 @@ export function ChoiceTiles({
           <div className="container grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
             {discoveryOptions.map((option) => {
               const Icon = OPTION_ICONS[option.icon];
-              const asset = tileAsset(option.recommendedCategories);
+              const asset = tileAsset(option.recommendedCategories, services);
               return (
                 <motion.button
                   key={option.id}
@@ -91,12 +97,12 @@ export function ChoiceTiles({
                   onClick={() => setSelectedId(option.id)}
                   className="glass group relative overflow-hidden rounded-2xl p-7 text-left transition-colors hover:border-primary/50"
                 >
-                  <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25">
+                  <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60">
                     <ReelVideo poster={asset.poster} alt="" className="h-full w-full" />
                   </div>
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/65 to-background/40"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/55 to-background/35"
                   />
                   <div className="relative">
                     <Icon className="icon-gold mb-4" size={26} strokeWidth={1.5} />
@@ -133,7 +139,7 @@ export function ChoiceTiles({
               <div className="space-y-6">
                 {recommendedServices.map((service) => {
                   if (!service) return null;
-                  const Icon = SERVICE_ICONS[service.slug];
+                  const Icon = SERVICE_ICONS[service.icon] ?? SERVICE_ICONS.Sparkles;
                   const example = exampleProject(service.slug);
                   const examplePoster = example && getProjectMedia(example);
                   return (

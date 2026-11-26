@@ -23,6 +23,7 @@ const Discover = lazy(() => import("./pages/Discover"));
 const StartProject = lazy(() => import("./pages/StartProject"));
 const StudioRental = lazy(() => import("./pages/StudioRental"));
 const Careers = lazy(() => import("./pages/Careers"));
+const CustomerRelations = lazy(() => import("./pages/CustomerRelations"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const About = lazy(() => import("./pages/About"));
 const Journal = lazy(() => import("./pages/Journal"));
@@ -50,6 +51,7 @@ const App = () => (
               <Route path="/start-project" element={<StartProject />} />
               <Route path="/studio-rental" element={<StudioRental />} />
               <Route path="/careers" element={<Careers />} />
+              <Route path="/careers/customer-relations" element={<CustomerRelations />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/about" element={<About />} />
               <Route path="/journal" element={<Journal />} />

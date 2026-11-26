@@ -13,7 +13,7 @@ export function RoomHero() {
         <ReelVideo poster={media.studio.poster} alt={media.studio.alt} className="h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/85 to-background/90" />
       </div>
-      <div className="relative container py-24 text-center max-w-3xl mx-auto">
+      <div className="relative container pb-24 pt-40 text-center max-w-3xl mx-auto">
         <p className="text-xs tracking-widest-plus uppercase text-primary mb-6">Studio Rental</p>
         <h1 className="font-serif-display text-4xl sm:text-6xl leading-tight">
           Book a studio session

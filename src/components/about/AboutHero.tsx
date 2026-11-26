@@ -19,7 +19,7 @@ export function AboutHero() {
         <div className="absolute inset-0 bg-background/75" />
         <div className="absolute inset-0 bg-hero-gradient opacity-70" />
       </div>
-      <div className="relative container py-28 text-center sm:py-36">
+      <div className="relative container pb-28 pt-40 text-center sm:pb-36">
         <Reveal>
           <p className="text-xs tracking-widest-plus uppercase text-primary mb-6">About O Studio</p>
         </Reveal>

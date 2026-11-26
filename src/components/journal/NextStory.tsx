@@ -22,7 +22,6 @@ export function NextStory({ post }: NextStoryProps) {
           </p>
           <Link
             to={`/journal/${post.slug}`}
-            data-cursor="view"
             className="group flex items-center gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl"
           >
             <img

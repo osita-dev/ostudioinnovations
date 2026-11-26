@@ -9,7 +9,7 @@ import { feedbackIntro } from "@/data/feedback";
 
 export function FeedbackHero() {
   return (
-    <section className="bg-hero-gradient py-20 sm:py-28">
+    <section className="bg-hero-gradient pb-20 pt-40 sm:pb-28">
       <div className="container text-center">
         <Reveal>
           <p className="text-xs tracking-widest-plus uppercase text-primary mb-6">

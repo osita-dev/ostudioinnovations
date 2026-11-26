@@ -2,7 +2,8 @@
  * FaqAccordion — the FAQ list on dark glass: each row is a translucent
  * panel with a gold plus that turns to a cross while open. Uses the stock
  * Accordion (height animation unchanged = smooth open); only classNames
- * and the icon swap live here. Questions and answers come from data.
+ * and the icon swap live here. Questions and answers come from the CMS
+ * (seed data as fallback), same read path as the other sections.
  */
 import { Plus } from "lucide-react";
 import {
@@ -11,9 +12,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { faqItems } from "@/data/faq";
+import { useFaqItems } from "@/lib/content";
 
 export function FaqAccordion() {
+  const faqItems = useFaqItems();
+
   return (
     <Accordion type="single" collapsible className="space-y-4">
       {faqItems.map((item) => (

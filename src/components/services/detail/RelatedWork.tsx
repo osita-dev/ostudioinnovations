@@ -49,7 +49,6 @@ export function RelatedWork({ service, projects }: RelatedWorkProps) {
               <li key={project.id}>
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  data-cursor="view"
                   onClick={(e) => handleClick(e, project)}
                   className="group block overflow-hidden rounded-xl border border-border bg-card shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >

@@ -3,7 +3,7 @@
  * card, the rest as a poster grid, closed by the side-branch exit bar.
  * Category labels stay here and are passed down to the cards.
  */
-import { journalPosts } from "@/data/journal";
+import { useJournalPosts } from "@/lib/content";
 import { FeaturedPost } from "@/components/journal/FeaturedPost";
 import { PostGrid } from "@/components/journal/PostGrid";
 import { BackToStory } from "@/components/shared/BackToStory";
@@ -14,9 +14,13 @@ const categoryLabels: Record<string, string> = {
   "behind-the-scenes": "Behind The Scenes",
   insights: "Insights",
   technology: "Technology",
+  tutorials: "Tutorials & Guides",
+  announcements: "Announcements",
+  culture: "Culture & Team",
 };
 
 const Journal = () => {
+  const journalPosts = useJournalPosts();
   const [featured, ...rest] = journalPosts;
 
   usePageMeta(
@@ -26,7 +30,7 @@ const Journal = () => {
 
   return (
     <div>
-      <section className="bg-hero-gradient py-24">
+      <section className="bg-hero-gradient pb-24 pt-40">
         <div className="container text-center">
           <p className="text-xs tracking-widest-plus uppercase text-primary mb-4">Blog</p>
           <h1 className="font-serif-display text-4xl sm:text-5xl max-w-2xl mx-auto leading-tight">

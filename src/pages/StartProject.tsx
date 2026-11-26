@@ -15,8 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { serviceCategories } from "@/data/services";
-import { getProjectBySlug } from "@/data/portfolio";
+import { useProjects, useServices } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
 import { submitProjectInquiry } from "@/lib/inquiries";
 import type { CategorySlug } from "@/types";
@@ -155,9 +154,11 @@ const StartProject = () => {
   };
 
   const values = watch();
-  const selectedServiceData = serviceCategories.find((s) => s.slug === selectedService);
+  const services = useServices();
+  const selectedServiceData = services.find((s) => s.slug === selectedService);
+  const projects = useProjects();
   // ?project= (from EndCredits) picks the frame's poster and "like" line.
-  const projectData = projectParam ? getProjectBySlug(projectParam) : undefined;
+  const projectData = projectParam ? projects.find((p) => p.slug === projectParam) : undefined;
 
   if (submitted) {
     return (
@@ -179,7 +180,7 @@ const StartProject = () => {
   }
 
   return (
-    <div className="py-20">
+    <div className="pb-20 pt-40">
       <FormFrame service={selectedServiceData} project={projectData}>
         <div className="text-center mb-12">
           <p className="text-xs tracking-widest-plus uppercase text-primary mb-4">Start a Project</p>
@@ -199,7 +200,7 @@ const StartProject = () => {
               <div className="space-y-6">
                 <h2 className="font-serif-display text-xl">Which service is this for?</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
-                  {serviceCategories.map((s) => {
+                  {services.map((s) => {
                     const Icon = getIcon(s.icon);
                     const active = selectedService === s.slug;
                     return (

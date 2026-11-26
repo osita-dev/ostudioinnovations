@@ -4,7 +4,7 @@
  * strip and the side-branch exit bar.
  */
 import { useParams, Navigate } from "react-router-dom";
-import { getPostBySlug, journalPosts } from "@/data/journal";
+import { useJournalPosts, useJournalPostsQuery } from "@/lib/content";
 import { PostHero } from "@/components/journal/PostHero";
 import { NextStory } from "@/components/journal/NextStory";
 import { BackToStory } from "@/components/shared/BackToStory";
@@ -15,11 +15,18 @@ const categoryLabels: Record<string, string> = {
   "behind-the-scenes": "Behind The Scenes",
   insights: "Insights",
   technology: "Technology",
+  tutorials: "Tutorials & Guides",
+  announcements: "Announcements",
+  culture: "Culture & Team",
 };
 
 const JournalPost = () => {
   const { slug } = useParams<{ slug: string }>();
-  const post = getPostBySlug(slug ?? "");
+  // One shared query: the seed-defaulted array, plus the fetch state that
+  // gates the redirect so a CMS-only slug never bounces mid-fetch.
+  const query = useJournalPostsQuery();
+  const journalPosts = useJournalPosts();
+  const post = journalPosts.find((p) => p.slug === (slug ?? ""));
 
   // Before the redirect so the hook order stays fixed across renders.
   usePageMeta(
@@ -28,7 +35,10 @@ const JournalPost = () => {
       "Stories, process and perspective from O Studio Innovations."
   );
 
-  if (!post) return <Navigate to="/journal" replace />;
+  // Unknown slug → the journal; still fetching → wait for the real answer.
+  if (!post) {
+    return query.isPending ? null : <Navigate to="/journal" replace />;
+  }
 
   // The strip links onward, wrapping from the last post back to the first.
   const index = journalPosts.findIndex((p) => p.id === post.id);

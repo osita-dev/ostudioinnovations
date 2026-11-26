@@ -3,14 +3,14 @@
  * from sceneOrder.ts inside one wrapper, wiring each scene's teaser to
  * the one that follows; the last scene teases "The work" (id="work").
  */
-import { serviceCategories } from "@/data/services";
+import { useServices } from "@/lib/content";
 import { ServiceScene } from "./ServiceScene";
 import { SERVICE_SCENE_ORDER } from "./sceneOrder";
 
-const findService = (slug: string) =>
-  serviceCategories.find((service) => service.slug === slug);
-
 export function ServiceScenes() {
+  const services = useServices();
+  const findService = (slug: string) =>
+    services.find((service) => service.slug === slug);
   const total = SERVICE_SCENE_ORDER.length;
 
   return (

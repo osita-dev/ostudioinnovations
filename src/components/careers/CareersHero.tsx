@@ -1,16 +1,23 @@
 /**
- * CareersHero — the "Join the crew" opening: eyebrow, headline and the
- * form's descriptor line beside a framed reel still. Copy from the old
- * hero is kept verbatim; only the layout and motion are new.
+ * CareersHero — the careers opening: eyebrow, headline and a
+ * descriptor line beside a framed reel still. Copy from the old
+ * hero is kept verbatim as the defaults; the customer-relations
+ * page passes its own descriptor and tagline.
  */
 import { Reveal } from "@/cinema/motion/Reveal";
 import { ReelVideo } from "@/cinema/media/ReelVideo";
 import { stagger } from "@/cinema/motion/presets";
 import { media } from "@/data/media";
 
-export function CareersHero() {
+export function CareersHero({
+  descriptor = "Content Creator / Editor Application Form",
+  tagline = "Creativity. Storytelling. Collaboration.",
+}: {
+  descriptor?: string;
+  tagline?: string;
+}) {
   return (
-    <section className="bg-hero-gradient py-20 sm:py-24">
+    <section className="bg-hero-gradient pb-20 pt-40 sm:pb-24">
       <div className="container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="text-center lg:text-left">
           <Reveal>
@@ -23,12 +30,12 @@ export function CareersHero() {
           </Reveal>
           <Reveal delay={stagger.tight}>
             <p className="mt-5 font-serif-display text-xl sm:text-2xl text-foreground/90">
-              Content Creator / Editor Application Form
+              {descriptor}
             </p>
           </Reveal>
           <Reveal delay={stagger.base}>
             <p className="mt-4 text-lg text-foreground/60">
-              <span>Creativity. Storytelling. Collaboration.</span>
+              <span>{tagline}</span>
             </p>
           </Reveal>
         </div>

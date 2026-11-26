@@ -22,7 +22,6 @@ export function PostGrid({ posts, categoryLabels }: PostGridProps) {
         <Reveal key={post.id} delay={stagger.base * i}>
           <Link
             to={`/journal/${post.slug}`}
-            data-cursor="view"
             className="group block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl"
           >
             <div className="aspect-[4/3] rounded-xl overflow-hidden mb-5">

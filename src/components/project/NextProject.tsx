@@ -35,7 +35,6 @@ export function NextProject({ next }: NextProjectProps) {
     <section>
       <Link
         to={`/portfolio/${next.slug}`}
-        data-cursor="view"
         onClick={handleClick}
         className="group relative block h-[45vh] min-h-[300px] w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >

@@ -12,9 +12,9 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/cinema/motion/Reveal";
 import { stagger } from "@/cinema/motion/presets";
 import { useDiscovery } from "@/hooks/useDiscovery";
+import { useSiteSettings } from "@/lib/content";
 import { discoveryOptions } from "@/data/discovery";
-import { serviceCategories } from "@/data/services";
-import { getIcon } from "@/lib/icons";
+import { getIcon, iconMap } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
 const storyOptions = discoveryOptions.slice(0, 4);
@@ -26,11 +26,12 @@ const OPTION_ICONS: Record<string, LucideIcon> = Object.fromEntries(
 );
 
 const SERVICE_ICONS: Record<string, LucideIcon> = Object.fromEntries(
-  serviceCategories.map((service): [string, LucideIcon] => [service.icon, getIcon(service.icon)])
+  Object.keys(iconMap).map((name): [string, LucideIcon] => [name, getIcon(name)])
 );
 
 export function StoryPicker() {
   const { selectedId, setSelectedId, recommendedServices, exampleProject } = useDiscovery();
+  const settings = useSiteSettings();
   // The first recommendation stands in for the card; /discover shows the rest.
   const service = recommendedServices.find((s) => s !== undefined);
   const ServiceIcon = service ? SERVICE_ICONS[service.icon] : undefined;
@@ -41,7 +42,7 @@ export function StoryPicker() {
       <div className="container max-w-5xl">
         <Reveal className="text-center">
           <h2 className="font-serif-display text-3xl sm:text-5xl">
-            What&apos;s your story?
+            {settings.home_story_heading}
           </h2>
         </Reveal>
 

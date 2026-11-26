@@ -25,7 +25,7 @@ export function PostHero({ post, categoryLabel }: PostHeroProps) {
         <div className="absolute inset-0 bg-background/75" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
       </motion.div>
-      <div className="relative container pt-28 pb-14">
+      <div className="relative container pt-40 pb-14">
         <Link
           to="/journal"
           className="inline-flex items-center gap-2 text-sm text-foreground/60 hover:text-foreground transition-colors mb-8"

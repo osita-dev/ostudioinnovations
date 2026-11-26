@@ -1,18 +1,16 @@
 /**
- * SiteLayout — composes the cinema shell around every route: smooth scroll,
- * the intro gate, cursor and film overlays, then Navbar → PageTransition →
- * Footer. A skip link leads to <main>; Suspense shows a dark minimal
- * fallback while a lazy route loads. Scroll reset lives in PageTransition.
+ * SiteLayout — composes the cinema shell around every route: smooth scroll
+ * and film overlays, then Navbar → PageTransition → Footer. A skip
+ * link leads to <main>; Suspense shows a dark minimal fallback while a
+ * lazy route loads. Scroll reset lives in PageTransition.
  */
 import { Suspense } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/cinema/core/SmoothScroll";
-import { IntroGate } from "@/cinema/core/IntroGate";
 import { PageTransition } from "@/cinema/core/PageTransition";
 import { ExpandTransition } from "@/cinema/core/ExpandTransition";
 import { Scrubber } from "@/cinema/core/Scrubber";
-import { Cursor } from "@/cinema/core/Cursor";
 import { FilmGrain } from "@/cinema/core/Overlays";
 
 export function SiteLayout() {
@@ -25,8 +23,6 @@ export function SiteLayout() {
         >
           Skip to content
         </a>
-        <IntroGate />
-        <Cursor />
         <FilmGrain />
         <Scrubber />
         {/* Sits above the curtain and navbar: it owns the screen mid-expand. */}

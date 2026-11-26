@@ -74,7 +74,14 @@ export interface JournalPost {
   slug: string;
   title: string;
   excerpt: string;
-  category: "case-study" | "behind-the-scenes" | "insights" | "technology";
+  category:
+    | "case-study"
+    | "behind-the-scenes"
+    | "insights"
+    | "technology"
+    | "tutorials"
+    | "announcements"
+    | "culture";
   date: string;
   readTime: string;
   coverImage: string;
@@ -171,4 +178,20 @@ export interface ProjectInquiry {
   description: string;
   additionalRequirements?: string;
   status: "new" | "reviewing" | "quoted" | "booked" | "closed";
+}
+
+// Short CV application — the short form on the
+// /careers/customer-relations page (one row per applicant).
+// cvLink and cvFile: at least one is submitted — the PDF is
+// the fallback when the link doesn't work.
+export interface JobApplication {
+  id: string;
+  createdAt: string;
+  position: string;
+  fullName: string;
+  phone: string;
+  email: string;
+  cvLink: string | null;
+  cvFile?: string | null;
+  status: "new" | "reviewing" | "shortlisted" | "contacted" | "closed";
 }

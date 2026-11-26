@@ -6,13 +6,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUp, Facebook, Instagram, Mail, Phone, Youtube } from "lucide-react";
 import { FaMapMarkerAlt, FaTiktok, FaWhatsapp } from "react-icons/fa";
-import { serviceCategories } from "@/data/services";
-import {
-  contactAddress,
-  contactEmail,
-  contactPhone,
-  socialLinks,
-} from "@/data/contact";
+import { useServices, useSiteSettings } from "@/lib/content";
 import { useCinema } from "@/cinema/core/CinemaProvider";
 import { useLenis } from "@/cinema/core/SmoothScroll";
 
@@ -27,6 +21,16 @@ const exploreLinks = [
 export function Footer() {
   const lenisRef = useLenis();
   const { reducedMotion } = useCinema();
+  const services = useServices();
+  // System values from the CMS — seed (src/data/contact.ts) until rows exist.
+  const settings = useSiteSettings();
+  const socialLinks = {
+    youtube: settings.social_youtube,
+    tiktok: settings.social_tiktok,
+    instagram: settings.social_instagram,
+    facebook: settings.social_facebook,
+    whatsapp: settings.social_whatsapp,
+  };
 
   const backToTop = () => {
     const lenis = lenisRef.current;
@@ -43,7 +47,7 @@ export function Footer() {
           className="group inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <h2 className="text-4xl font-semibold leading-[1.05] tracking-tight text-foreground transition-opacity group-hover:opacity-70 sm:text-6xl lg:text-7xl">
-            Let&apos;s make something.
+            {settings.home_cta_title}
           </h2>
         </Link>
 
@@ -53,7 +57,7 @@ export function Footer() {
               Services
             </h3>
             <ul className="space-y-2.5">
-              {serviceCategories.map((s) => (
+              {services.map((s) => (
                 <li key={s.slug}>
                   <Link
                     to={`/services/${s.slug}`}
@@ -91,11 +95,11 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2.5 text-sm text-foreground/60">
                 <Mail size={15} className="icon-gold shrink-0" aria-hidden="true" />
-                {contactEmail}
+                {settings.contact_email}
               </li>
               <li className="flex items-center gap-2.5 text-sm text-foreground/60">
                 <Phone size={15} className="icon-gold shrink-0" aria-hidden="true" />
-                {contactPhone}
+                {settings.contact_phone}
               </li>
               <li className="flex items-start gap-2.5 text-sm text-foreground/60">
                 <FaMapMarkerAlt
@@ -103,7 +107,7 @@ export function Footer() {
                   className="icon-gold mt-1 shrink-0"
                   aria-hidden="true"
                 />
-                {contactAddress}
+                {settings.contact_address}
               </li>
               <li className="flex items-center gap-4 pt-1">
                 <a

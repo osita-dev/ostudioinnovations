@@ -16,15 +16,15 @@ import { ReelVideo } from "@/cinema/media/ReelVideo";
 import { Reveal } from "@/cinema/motion/Reveal";
 import { stagger } from "@/cinema/motion/presets";
 import { getServiceMedia } from "@/data/media";
-import { serviceCategories } from "@/data/services";
-import { getIcon } from "@/lib/icons";
+import { getIcon, iconMap } from "@/lib/icons";
 import type { ServiceCategory } from "@/types";
 
 // Icons resolve once at module load: react-hooks/static-components rejects
-// getIcon() bound to a capitalized name during render.
+// getIcon() bound to a capitalized name during render. Built from the static
+// icon registry (not CMS rows) so a CMS icon edit can never strand the lookup.
 const PANEL_ICONS: Record<string, LucideIcon> = Object.fromEntries(
-  serviceCategories.map(
-    (service): [string, LucideIcon] => [service.icon, getIcon(service.icon)]
+  Object.keys(iconMap).map(
+    (name): [string, LucideIcon] => [name, getIcon(name)]
   )
 );
 
@@ -38,7 +38,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 const eyebrow = "text-xs uppercase tracking-widest-plus text-foreground/60";
 
 export function ServicePanel({ service, index }: ServicePanelProps) {
-  const media = getServiceMedia(service.slug);
+  const media = getServiceMedia(service);
   const Icon = PANEL_ICONS[service.icon];
 
   return (

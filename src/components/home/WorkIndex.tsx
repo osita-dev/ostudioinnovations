@@ -14,6 +14,7 @@ import { stagger, springs } from "@/cinema/motion/presets";
 import { startExpand } from "@/cinema/core/expandStore";
 import { useCinema } from "@/cinema/core/CinemaProvider";
 import { getProjectMedia } from "@/data/media";
+import { useSiteSettings } from "@/lib/content";
 import type { PortfolioProject } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,7 @@ type WorkIndexProps = {
 
 export function WorkIndex({ projects }: WorkIndexProps) {
   const { isTouch, reducedMotion } = useCinema();
+  const settings = useSiteSettings();
   const [hovered, setHovered] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -83,13 +85,12 @@ export function WorkIndex({ projects }: WorkIndexProps) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <Reveal>
             <h2 className="font-serif-display text-3xl sm:text-4xl">
-              Don&apos;t take our word for it.
+              {settings.home_work_heading}
             </h2>
           </Reveal>
           <Reveal delay={stagger.tight}>
             <Link
               to="/portfolio"
-              data-cursor="view"
               className="inline-block border-b border-foreground/30 pb-1 text-xs uppercase tracking-widest-plus text-foreground/60 transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               See all work
@@ -147,7 +148,6 @@ export function WorkIndex({ projects }: WorkIndexProps) {
                 >
                   <Link
                     to={`/portfolio/${project.slug}`}
-                    data-cursor="view"
                     onClick={(e) => handleClick(e, project)}
                     onPointerEnter={(e) => {
                       if (isTouch) return;
@@ -193,7 +193,7 @@ export function WorkIndex({ projects }: WorkIndexProps) {
                         src={asset.poster}
                         alt=""
                         loading="lazy"
-                        className="h-16 w-24 shrink-0 rounded-lg object-cover"
+                        className="h-24 w-32 shrink-0 rounded-lg object-cover"
                       />
                     )}
                   </Link>

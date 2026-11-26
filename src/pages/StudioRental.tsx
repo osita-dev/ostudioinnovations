@@ -16,8 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { getServiceBySlug } from "@/data/services";
-import { contactWhatsAppUrl } from "@/data/contact";
+import { useServices, useSiteSettings } from "@/lib/content";
 import { submitStudioBooking } from "@/lib/bookings";
 import { RoomHero } from "@/components/studio-rental/RoomHero";
 import { RoomPicker } from "@/components/studio-rental/RoomPicker";
@@ -149,16 +148,6 @@ const formSchema = z
 
 type FormValues = z.infer<typeof formSchema>;
 
-// Space options are the Studio Rental service's own sub-services.
-const studioOptions = [
-  ...(getServiceBySlug("studio-rental")?.subServices ?? [
-    "Podcast / Content Room",
-    "Photo Studio",
-    "Film Set",
-  ]),
-  NOT_SURE,
-];
-
 const fieldLabel = "text-xs tracking-widest-plus uppercase text-primary mb-2";
 
 const StudioRental = () => {
@@ -166,6 +155,19 @@ const StudioRental = () => {
     "Book a studio session — Studio Rental | O Studio Innovations",
     "Studio Rental is the space. A booking is your request to hold a slot — tell us the space, the date, and how you'll use it."
   );
+
+  const services = useServices();
+  // WhatsApp buttons take the link from the CMS (seed: data/contact.ts).
+  const settings = useSiteSettings();
+  // Space options are the Studio Rental service's own sub-services.
+  const studioOptions = [
+    ...(services.find((s) => s.slug === "studio-rental")?.subServices ?? [
+      "Podcast / Content Room",
+      "Photo Studio",
+      "Film Set",
+    ]),
+    NOT_SURE,
+  ];
 
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -307,7 +309,7 @@ const StudioRental = () => {
               checked before you arrive.
             </p>
             <ul className="mt-4 space-y-2">
-              {getServiceBySlug("studio-rental")?.subServices.map((space) => (
+              {services.find((s) => s.slug === "studio-rental")?.subServices.map((space) => (
                 <li key={space} className="flex items-start gap-2.5 text-sm text-muted-foreground">
                   <Check size={15} className="text-primary shrink-0 mt-0.5" />
                   {space}
@@ -340,7 +342,7 @@ const StudioRental = () => {
               </li>
             </ol>
             <a
-              href={contactWhatsAppUrl}
+              href={settings.contact_whatsapp_url}
               target="_blank"
               rel="noreferrer"
               className="mt-5 inline-block text-sm text-primary hover:underline"

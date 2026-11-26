@@ -25,7 +25,7 @@ const BEAT = 1; // one scroll-phase per step (scrub space, not seconds)
 export function ProcessTimeline({ service }: ProcessTimelineProps) {
   const { reducedMotion } = useCinema();
   const steps = service.process;
-  const media = getServiceMedia(service.slug);
+  const media = getServiceMedia(service);
   const sectionRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const headRefs = useRef<(HTMLDivElement | null)[]>([]);

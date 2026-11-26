@@ -11,18 +11,18 @@ import type { NextTeaserProps } from "@/cinema/scenes/NextTeaser";
 import { TitleCard } from "@/cinema/scenes/TitleCard";
 import { Reveal } from "@/cinema/motion/Reveal";
 import { stagger } from "@/cinema/motion/presets";
-import { serviceCategories } from "@/data/services";
-import { getIcon } from "@/lib/icons";
+import { getIcon, iconMap } from "@/lib/icons";
 import type { ServiceCategory } from "@/types";
 import { IrisLayer } from "./IrisLayer";
 import { serviceVisuals } from "./serviceScenes.config";
 
 // Icons resolve once at module load: react-hooks/static-components rejects
 // getIcon() bound to a capitalized name during render (ServiceDetail keeps
-// a temporary eslint override for the same pattern).
+// a temporary eslint override for the same pattern). Built from the static
+// icon registry so a CMS icon edit can never strand the lookup.
 const SCENE_ICONS: Record<string, LucideIcon> = Object.fromEntries(
-  serviceCategories.map(
-    (service): [string, LucideIcon] => [service.icon, getIcon(service.icon)]
+  Object.keys(iconMap).map(
+    (name): [string, LucideIcon] => [name, getIcon(name)]
   )
 );
 

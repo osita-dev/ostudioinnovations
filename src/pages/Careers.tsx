@@ -11,9 +11,11 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { submitCreatorApplication } from "@/lib/applications";
 import { CareersHero } from "@/components/careers/CareersHero";
+import { OpenPositions } from "@/components/careers/OpenPositions";
 import { StepTransition } from "@/components/start-project/StepTransition";
 import { BackToStory } from "@/components/shared/BackToStory";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useSiteSettings } from "@/lib/content";
 import {
   formDescription,
   creativeInterests,
@@ -201,6 +203,10 @@ const Careers = () => {
     "Creativity. Storytelling. Collaboration. Apply to join O Studio Innovations as a Content Creator / Editor."
   );
 
+  // The contact card on the success screen comes from the CMS
+  // (seed: src/data/contact.ts) so it never drifts from the footer.
+  const settings = useSiteSettings();
+
   const [step, setStep] = useState(0);
   // Slide direction for the step transition: 1 forward, -1 back.
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -351,9 +357,9 @@ const Careers = () => {
 
         <div className="mt-8 rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground space-y-1.5 text-left">
           <p className="font-serif-display text-base text-foreground">O Studio Innovations</p>
-          <p>Email: info@ostudioinnovations.com</p>
-          <p>Phone / WhatsApp: +234 704 225 1787</p>
-          <p>Location: 174 Ikorodu Road, Elediye Bus Stop, Onipanu, Lagos.</p>
+          <p>Email: {settings.contact_email}</p>
+          <p>Phone / WhatsApp: {settings.contact_phone}</p>
+          <p>Location: {settings.contact_address}</p>
         </div>
 
         <p className="mt-6 text-xs text-muted-foreground">
@@ -377,6 +383,9 @@ const Careers = () => {
       {/* HERO */}
       <CareersHero />
 
+      {/* OPEN POSITIONS — both live roles, the second links onward */}
+      <OpenPositions />
+
       {/* FORM DESCRIPTION */}
       <section className="border-b border-border">
         <div className="container max-w-3xl py-16">
@@ -392,7 +401,7 @@ const Careers = () => {
       </section>
 
       {/* FORM */}
-      <section className="py-20">
+      <section className="py-20" id="apply">
         <div className="container max-w-2xl">
           <div className="text-center mb-12">
             <p className="text-xs tracking-widest-plus uppercase text-primary mb-4">

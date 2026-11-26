@@ -7,6 +7,7 @@
 import { motion } from "framer-motion";
 import { TiltCard } from "@/cinema/motion/TiltCard";
 import { distances, durations, easings } from "@/cinema/motion/presets";
+import { useProjects } from "@/lib/content";
 import { posterFor, relatedGalleryImages } from "../sceneMedia";
 import { useStaticMode } from "../useStaticMode";
 import type { VisualProps } from "../serviceScenes.config";
@@ -15,7 +16,8 @@ const CARDS = 3;
 
 export function CreativeServicesVisual({ service }: VisualProps) {
   const staticMode = useStaticMode();
-  const images = relatedGalleryImages(service);
+  const projects = useProjects();
+  const images = relatedGalleryImages(service, projects);
   const srcAt = (i: number) =>
     images.length > 0 ? images[i % images.length] : posterFor(service);
 

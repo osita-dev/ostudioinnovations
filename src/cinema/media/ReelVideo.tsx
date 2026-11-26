@@ -14,13 +14,13 @@ type ReelVideoProps = {
   alt: string;
   /** Registered path under public/, e.g. "/media/reel.mp4". */
   src?: string;
-  /** When true the video only plays while the pointer is over it. */
+  /** When true the video plays while hovered — on touch it plays in view. */
   hoverPlay?: boolean;
   className?: string;
 };
 
 export function ReelVideo({ poster, alt, src, hoverPlay = false, className }: ReelVideoProps) {
-  const { reducedMotion } = useCinema();
+  const { reducedMotion, isTouch } = useCinema();
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [inView, setInView] = useState(false);
@@ -28,7 +28,10 @@ export function ReelVideo({ poster, alt, src, hoverPlay = false, className }: Re
   const [failed, setFailed] = useState(false);
 
   const wantsVideo = Boolean(src) && !reducedMotion && !failed;
-  const shouldPlay = wantsVideo && inView && (!hoverPlay || hovering);
+  // Touch has no hover: play while the poster is in view instead, so the
+  // wall isn't static on phones (still paused off-screen and on reduced
+  // motion, so no extra data or motion when it's turned off).
+  const shouldPlay = wantsVideo && inView && (!hoverPlay || hovering || isTouch);
 
   // observe visibility so the video pauses itself when scrolled away
   useEffect(() => {

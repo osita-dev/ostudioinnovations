@@ -9,6 +9,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, Volume2, VolumeX } from "lucide-react";
 import { useCinema } from "@/cinema/core/CinemaProvider";
 import { MenuOverlay } from "@/components/layout/MenuOverlay";
+import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { cn } from "@/lib/utils";
 
 const doors = [
@@ -43,6 +44,8 @@ export function Navbar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50">
+        {/* CMS notice strip — renders nothing when off (stage 23). */}
+        <AnnouncementBar />
         <div
           className={cn(
             "border-b transition-colors",
@@ -51,7 +54,7 @@ export function Navbar() {
               : "border-transparent"
           )}
         >
-          <div className="container flex h-20 items-center justify-between gap-6">
+          <div className="container relative flex h-20 items-center justify-between gap-6">
             <Link
               to="/"
               className="flex shrink-0 items-center"
@@ -64,7 +67,11 @@ export function Navbar() {
               />
             </Link>
 
-            <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+            {/* Dead-centered between logo and actions, whatever their widths. */}
+            <nav
+              aria-label="Primary"
+              className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-8 lg:flex"
+            >
               {doors.map((door) => (
                 <NavLink
                   key={door.to}

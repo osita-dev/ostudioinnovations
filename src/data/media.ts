@@ -3,8 +3,7 @@
  * Put compressed videos in public/media/ and set video here. No code changes needed.
  * Posters reuse the Unsplash URLs already present in the project for now.
  */
-import type { CategorySlug, MediaAsset, PortfolioProject } from "@/types";
-import { serviceCategories } from "@/data/services";
+import type { CategorySlug, MediaAsset, PortfolioProject, ServiceCategory } from "@/types";
 
 export type PageMediaKey =
   | "about"
@@ -132,11 +131,8 @@ export const media = {
 };
 
 /** A service's media: its own override, else the registry entry. */
-export const getServiceMedia = (slug: string): MediaAsset | undefined => {
-  const service = serviceCategories.find((s) => s.slug === slug);
-  if (!service) return undefined;
-  return service.media ?? services[service.slug];
-};
+export const getServiceMedia = (service: ServiceCategory): MediaAsset | undefined =>
+  service.media ?? services[service.slug];
 
 /** A project's media: its own override, else its cover image. */
 export const getProjectMedia = (project: PortfolioProject): MediaAsset =>

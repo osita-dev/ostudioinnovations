@@ -10,20 +10,20 @@ import { Reveal } from "@/cinema/motion/Reveal";
 import { stagger, durations, easings } from "@/cinema/motion/presets";
 import { useCinema } from "@/cinema/core/CinemaProvider";
 import { media } from "@/data/media";
-import { portfolioProjects } from "@/data/portfolio";
-import { serviceCategories } from "@/data/services";
-
-// Straight from the data: project and service counts, plus the first
-// testimonial that exists on a project.
-const counters = [
-  { value: portfolioProjects.length, label: "Projects" },
-  { value: serviceCategories.length, label: "Services" },
-] as const;
-
-const testimonial = portfolioProjects.find((p) => p.testimonial)?.testimonial;
+import { useProjects, useServices } from "@/lib/content";
 
 export function TrustScene() {
   const { reducedMotion } = useCinema();
+  const projects = useProjects();
+  const services = useServices();
+  // Straight from the data: project and service counts, plus the first
+  // testimonial that exists on a project.
+  const counters = [
+    { value: projects.length, label: "Projects" },
+    { value: services.length, label: "Services" },
+  ] as const;
+  const testimonial = projects.find((p) => p.testimonial)?.testimonial;
+
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.4 });
   const [progress, setProgress] = useState(0);

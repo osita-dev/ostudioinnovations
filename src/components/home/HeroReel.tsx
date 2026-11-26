@@ -1,13 +1,14 @@
 /**
  * HeroReel — Scene 1, the cold open: the reel fills the viewport behind
- * the hook line, REC chip and letterbox; the bars release once the intro
- * ends, and the video layer relaxes from 1.1 to 1 as you scroll past it.
+ * the hook line and letterbox; the bars release once the intro ends, and
+ * the video layer relaxes from 1.1 to 1 as you scroll past it.
  */
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { media } from "@/data/media";
+import { useSiteSettings } from "@/lib/content";
 import { useCinema } from "@/cinema/core/CinemaProvider";
 import { Letterbox, ProjectorBeam } from "@/cinema/core/Overlays";
 import { ReelVideo } from "@/cinema/media/ReelVideo";
@@ -25,12 +26,10 @@ const SCALE_FLAT: number[] = [1, 1];
 const FADE_REST: number[] = [1, 0.6];
 const FADE_FLAT: number[] = [1, 1];
 
-const pad = (value: number) => String(value).padStart(2, "0");
-
 export function HeroReel() {
   const { introDone, reducedMotion } = useCinema();
+  const settings = useSiteSettings();
   const sectionRef = useRef<HTMLElement>(null);
-  const timeRef = useRef<HTMLSpanElement>(null);
   const [playerOpen, setPlayerOpen] = useState(false);
 
   const reelVideo = media.reel.video;
@@ -42,26 +41,11 @@ export function HeroReel() {
   const scale = useTransform(scrollYProgress, SCROLL_RANGE, reducedMotion ? SCALE_FLAT : SCALE_REST);
   const fade = useTransform(scrollYProgress, SCROLL_RANGE, reducedMotion ? FADE_FLAT : FADE_REST);
 
-  // Cosmetic mm:ss:ff counter — a clock, so it freezes when motion is reduced.
-  useEffect(() => {
-    if (reducedMotion) return;
-    const start = performance.now();
-    const id = window.setInterval(() => {
-      const elapsed = performance.now() - start;
-      const seconds = Math.floor(elapsed / 1000);
-      const mm = pad(Math.floor(seconds / 60) % 100);
-      const ss = pad(seconds % 60);
-      const ff = pad(Math.floor((elapsed % 1000) / (1000 / 30)));
-      if (timeRef.current) timeRef.current.textContent = `${mm}:${ss}:${ff}`;
-    }, 1000 / 30);
-    return () => window.clearInterval(id);
-  }, [reducedMotion]);
-
   return (
     <section ref={sectionRef} className="relative h-screen overflow-hidden">
       {/* Reel layer — scroll-past scale and fade */}
       <motion.div style={{ scale, opacity: fade }} className="absolute inset-0">
-        <div data-cursor={reelVideo ? "play" : undefined} className="h-full w-full">
+        <div className="h-full w-full">
           <ReelVideo
             poster={media.reel.poster}
             alt={media.reel.alt}
@@ -80,28 +64,18 @@ export function HeroReel() {
       <Letterbox open={!introDone} />
 
       <div className="relative z-20 flex h-full flex-col">
-        {/* REC chip */}
-        <div className="absolute left-6 top-24 z-10 flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1.5 backdrop-blur-sm sm:left-10">
-          <span aria-hidden className="h-2 w-2 rounded-full bg-red-500" />
-          <span className="text-[10px] font-medium uppercase tracking-widest-plus text-foreground/80">
-            REC
-          </span>
-          <span ref={timeRef} className="text-[10px] font-medium tabular-nums text-foreground/60">
-            00:00:00
-          </span>
-        </div>
-
         {/* The hook */}
-        <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+        {/* pt-24 lifts the block below the fixed navbar, then centers it. */}
+        <div className="flex flex-1 flex-col items-center justify-center px-6 pt-24 text-center">
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
             {introDone ? (
-              <SplitText text="Where Creativity Meets Innovation." />
+              <SplitText text={settings.home_hero_title} />
             ) : (
-              <span className="invisible">Where Creativity Meets Innovatio'.</span>
+              <span className="invisible">{settings.home_hero_title}</span>
             )}
           </h1>
           <p className="mt-6 max-w-xl text-base text-foreground/60 sm:text-lg">
-            From your best moments to your biggest dreams, we make them real.
+            {settings.home_hero_sub}
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <MagneticButton className="inline-block">

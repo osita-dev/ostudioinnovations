@@ -8,15 +8,15 @@ import { Link } from "react-router-dom";
 import { ReelVideo } from "@/cinema/media/ReelVideo";
 import { SplitText } from "@/cinema/motion/SplitText";
 import { getServiceMedia } from "@/data/media";
-import { serviceCategories } from "@/data/services";
-import { getIcon } from "@/lib/icons";
+import { getIcon, iconMap } from "@/lib/icons";
 import type { ServiceCategory } from "@/types";
 
 // Icons resolve once at module load: react-hooks/static-components rejects
-// getIcon() bound to a capitalized name during render.
+// getIcon() bound to a capitalized name during render. Built from the static
+// icon registry (not CMS rows) so a CMS icon edit can never strand the lookup.
 const HERO_ICONS: Record<string, LucideIcon> = Object.fromEntries(
-  serviceCategories.map(
-    (service): [string, LucideIcon] => [service.icon, getIcon(service.icon)]
+  Object.keys(iconMap).map(
+    (name): [string, LucideIcon] => [name, getIcon(name)]
   )
 );
 
@@ -25,7 +25,7 @@ type DetailHeroProps = {
 };
 
 export function DetailHero({ service }: DetailHeroProps) {
-  const media = getServiceMedia(service.slug);
+  const media = getServiceMedia(service);
   const Icon = HERO_ICONS[service.icon];
 
   return (

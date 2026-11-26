@@ -11,13 +11,17 @@ import { BehindTheScenes } from "@/components/project/BehindTheScenes";
 import { PullQuote } from "@/components/project/PullQuote";
 import { EndCredits } from "@/components/project/EndCredits";
 import { NextProject } from "@/components/project/NextProject";
-import { getProjectBySlug, portfolioProjects } from "@/data/portfolio";
-import { getServiceBySlug } from "@/data/services";
+import { useProjects, useProjectsQuery, useServices } from "@/lib/content";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
-  const project = getProjectBySlug(slug ?? "");
+  // One shared query: the seed-defaulted array, plus the fetch state that
+  // gates the redirect so a CMS-only slug never bounces mid-fetch.
+  const query = useProjectsQuery();
+  const projects = useProjects();
+  const services = useServices();
+  const project = projects.find((p) => p.slug === (slug ?? ""));
 
   // Before the redirect so the hook order stays fixed across renders.
   usePageMeta(
@@ -28,11 +32,14 @@ const ProjectDetail = () => {
       "Real projects from O Studio Innovations — film, content, events and technology work."
   );
 
-  if (!project) return <Navigate to="/portfolio" replace />;
+  // Unknown slug → the list; still fetching → wait for the real answer.
+  if (!project) {
+    return query.isPending ? null : <Navigate to="/portfolio" replace />;
+  }
 
-  const service = getServiceBySlug(project.serviceCategory);
-  const index = portfolioProjects.findIndex((p) => p.id === project.id);
-  const next = portfolioProjects[(index + 1) % portfolioProjects.length];
+  const service = services.find((s) => s.slug === project.serviceCategory);
+  const index = projects.findIndex((p) => p.id === project.id);
+  const next = projects[(index + 1) % projects.length];
 
   return (
     <div>

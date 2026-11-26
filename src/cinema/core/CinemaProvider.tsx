@@ -42,7 +42,10 @@ export const CinemaProvider = ({ children }: { children: ReactNode }) => {
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
   const [device] = useState(readDevice);
-  const [introDone, setIntroDone] = useState(false);
+  // The intro gate ("take your seat") was removed — the site opens
+  // straight away, so the intro is always done (HeroReel's letterbox
+  // and title reveal key off this).
+  const [introDone, setIntroDone] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
   const [transitionMode, setTransitionMode] = useState<TransitionMode>("curtain");
 

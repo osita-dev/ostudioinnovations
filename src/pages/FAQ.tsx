@@ -15,7 +15,7 @@ const FAQ = () => {
 
   return (
     <div>
-      <section className="bg-hero-gradient py-16 sm:py-20">
+      <section className="bg-hero-gradient pb-16 pt-40 sm:pb-20">
         <div className="container text-center">
           <p className="text-xs tracking-widest-plus uppercase text-primary mb-4">FAQ</p>
           <h1 className="font-serif-display text-3xl sm:text-4xl max-w-2xl mx-auto leading-tight">

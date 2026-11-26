@@ -24,7 +24,7 @@ export function FormFrame({ service, project, children }: FormFrameProps) {
 
   const asset = project
     ? getProjectMedia(project)
-    : (service && getServiceMedia(service.slug)) || media.pages.startProject;
+    : (service && getServiceMedia(service)) || media.pages.startProject;
 
   return (
     <div className="container max-w-6xl">

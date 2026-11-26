@@ -18,7 +18,6 @@ export function FeaturedPost({ post, categoryLabel }: FeaturedPostProps) {
     <Reveal>
       <Link
         to={`/journal/${post.slug}`}
-        data-cursor="view"
         className="group grid gap-8 md:grid-cols-2 md:items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl"
       >
         <div className="aspect-[4/3] rounded-2xl overflow-hidden">

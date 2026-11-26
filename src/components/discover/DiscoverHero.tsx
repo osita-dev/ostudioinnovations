@@ -9,7 +9,7 @@ type DiscoverHeroProps = {
 
 export function DiscoverHero({ selected }: DiscoverHeroProps) {
   return (
-    <section className="bg-hero-gradient py-24">
+    <section className="bg-hero-gradient pb-24 pt-40">
       <div className="container text-center">
         <p className="text-xs tracking-widest-plus uppercase text-primary mb-4">Project Discovery</p>
         <h1 className="font-serif-display text-4xl sm:text-5xl max-w-2xl mx-auto leading-tight">

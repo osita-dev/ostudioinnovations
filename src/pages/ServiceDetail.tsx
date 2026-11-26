@@ -10,13 +10,17 @@ import { IncludedGrid } from "@/components/services/detail/IncludedGrid";
 import { ProcessTimeline } from "@/components/services/detail/ProcessTimeline";
 import { RelatedWork } from "@/components/services/detail/RelatedWork";
 import { DetailCTA } from "@/components/services/detail/DetailCTA";
-import { getServiceBySlug } from "@/data/services";
-import { portfolioProjects } from "@/data/portfolio";
+import { useProjects, useServices, useServicesQuery } from "@/lib/content";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const ServiceDetail = () => {
   const { slug } = useParams<{ slug: string }>();
-  const service = getServiceBySlug(slug ?? "");
+  // One shared query: the seed-defaulted array, plus the fetch state that
+  // gates the redirect so a CMS-only slug never bounces mid-fetch.
+  const query = useServicesQuery();
+  const services = useServices();
+  const service = services.find((s) => s.slug === (slug ?? ""));
+  const projects = useProjects();
 
   // Before the redirect so the hook order stays fixed across renders.
   usePageMeta(
@@ -24,9 +28,12 @@ const ServiceDetail = () => {
     service?.tagline ?? "Six services, one studio at O Studio Innovations."
   );
 
-  if (!service) return <Navigate to="/services" replace />;
+  // Unknown slug → the list; still fetching → wait for the real answer.
+  if (!service) {
+    return query.isPending ? null : <Navigate to="/services" replace />;
+  }
 
-  const relatedProjects = portfolioProjects
+  const relatedProjects = projects
     .filter((p) => p.serviceCategory === service.slug)
     .slice(0, 3);
 

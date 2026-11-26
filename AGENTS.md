@@ -38,3 +38,10 @@ Use only what the current stage lists. Do not add other animation, scroll, UI or
 3. Stay inside the current stage. Do not refactor unrelated code.
 4. If something is unclear, make the simplest choice that follows these rules and note it in your final report.
 5. When done run: bun run build and bun run lint. Both must pass. Report the results and the list of files changed.
+
+## CMS phase (content lives in Supabase)
+- The admin dashboard (ostudioAdmin) is the only place content is written: portfolio, services, journal, FAQ, filters, media uploads.
+- Tables and bucket created by `supabase/cms_content_migration.sql`: public.projects, public.service_categories, public.journal_posts, public.faq_items, public.portfolio_filters, and the public `media` storage bucket.
+- Access: anon SELECTs published rows (the site); the signed-in authenticated role (the admin) does full CRUD. Both apps share one Supabase project.
+- Once a section is cut over, its table is the source of truth. The `src/data/*.ts` files stay as fallback/seed only — never hand-edited as content again.
+- CMS work adds new files; the never-touch list above still protects the form pipeline, libs and existing Supabase config.

@@ -10,7 +10,7 @@ import { Stats, type StatItem } from "@/components/about/Stats";
 import { PromiseWords, type PromiseLine } from "@/components/home/PromiseWords";
 import { CreditsCTA } from "@/components/home/CreditsCTA";
 import { BackToStory } from "@/components/shared/BackToStory";
-import { serviceCategories } from "@/data/services";
+import { useServices } from "@/lib/content";
 import { media } from "@/data/media";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -21,18 +21,19 @@ const promiseLines: PromiseLine[] = [
   { text: "We document.", media: media.bts[0] },
 ];
 
-// Proof numbers derived from data — nothing invented in the component.
-const stats: StatItem[] = [
-  { value: String(serviceCategories.length), label: "Connected capabilities" },
-  { value: "1", label: "Studio, start to finish" },
-  { value: "100%", label: "Real, delivered work" },
-];
-
 const About = () => {
   usePageMeta(
     "About — We create. We build. We document. | O Studio Innovations",
     "O Studio Innovations sits at the intersection of creative production and technology."
   );
+  const services = useServices();
+
+  // Proof numbers derived from data — nothing invented in the component.
+  const stats: StatItem[] = [
+    { value: String(services.length), label: "Connected capabilities" },
+    { value: "1", label: "Studio, start to finish" },
+    { value: "100%", label: "Real, delivered work" },
+  ];
 
   return (
     <div>

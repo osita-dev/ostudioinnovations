@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCinema } from "@/cinema/core/CinemaProvider";
+import { useSiteSettings } from "@/lib/content";
 import { Reveal } from "@/cinema/motion/Reveal";
 import { stagger } from "@/cinema/motion/presets";
 import type { MediaAsset } from "@/types";
@@ -26,6 +27,7 @@ const PHASE = 1; // one scroll-phase per line: scrub-mapped, not seconds
 
 export function PromiseWords({ lines }: PromiseWordsProps) {
   const { reducedMotion, isTouch } = useCinema();
+  const settings = useSiteSettings();
   const sectionRef = useRef<HTMLElement>(null);
   const lineRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const bgRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -138,7 +140,7 @@ export function PromiseWords({ lines }: PromiseWordsProps) {
           ))}
           <Reveal delay={stagger.loose * lines.length}>
             <p className="mt-4 max-w-md text-sm text-foreground/60 sm:text-base">
-              One studio. Every stage of your creative vision.
+              {settings.home_promise_sub}
             </p>
           </Reveal>
         </div>
@@ -178,7 +180,7 @@ export function PromiseWords({ lines }: PromiseWordsProps) {
           ))}
         </div>
         <p className="mt-8 max-w-md text-sm text-foreground/60 sm:text-base">
-          One studio. Every stage of your creative vision.
+          {settings.home_promise_sub}
         </p>
       </div>
     </section>

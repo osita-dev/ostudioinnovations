@@ -14,7 +14,6 @@ import { durations, easings } from "@/cinema/motion/presets";
 import { ReelVideo } from "@/cinema/media/ReelVideo";
 import { TiltCard } from "@/cinema/motion/TiltCard";
 import { getProjectMedia } from "@/data/media";
-import { portfolioProjects } from "@/data/portfolio";
 import type { PortfolioProject } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -25,10 +24,13 @@ type PosterGridProps = {
 // Varied poster ratios give the wall its staggered, masonry-like rhythm.
 const RATIOS = ["aspect-[4/5]", "aspect-[3/4]", "aspect-square", "aspect-[4/3]"];
 
-// Stable per project, so filtering reflows cards without re-cropping them.
-const RATIO_BY_ID: Record<string, string> = Object.fromEntries(
-  portfolioProjects.map((project, i) => [project.id, RATIOS[i % RATIOS.length]])
-);
+// Stable per project id (a small hash — CMS rows aren't known at module
+// load), so filtering reflows cards without re-cropping them.
+const ratioFor = (id: string): string => {
+  let hash = 0;
+  for (let i = 0; i < id.length; i += 1) hash = (hash * 31 + id.charCodeAt(i)) | 0;
+  return RATIOS[Math.abs(hash) % RATIOS.length];
+};
 
 export function PosterGrid({ projects }: PosterGridProps) {
   const { isTouch, reducedMotion } = useCinema();
@@ -65,7 +67,6 @@ export function PosterGrid({ projects }: PosterGridProps) {
               <TiltCard className="rounded-2xl">
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  data-cursor="view"
                   onClick={(e) => handleClick(e, project)}
                   className="group relative block overflow-hidden rounded-2xl border border-border bg-card shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
@@ -74,11 +75,11 @@ export function PosterGrid({ projects }: PosterGridProps) {
                     alt={project.title}
                     src={media.video}
                     hoverPlay
-                    className={cn("w-full", RATIO_BY_ID[project.id])}
+                    className={cn("w-full", ratioFor(project.id))}
                   />
                   <div
                     className={cn(
-                      "absolute inset-0 flex items-end bg-gradient-to-t from-background/85 via-background/20 to-transparent p-5 transition-opacity duration-500",
+                      "absolute inset-0 flex items-end bg-gradient-to-t from-background/70 via-background/10 to-transparent p-5 transition-opacity duration-500",
                       isTouch
                         ? "opacity-100"
                         : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
