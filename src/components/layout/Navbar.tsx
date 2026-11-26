@@ -26,7 +26,7 @@ export function Navbar() {
   const location = useLocation();
 
   // Route change while the menu is open: close it in the same commit
-  // (React's adjust-state pattern, as PageTransition does for the cut).
+  // (React's adjust-state pattern — state adjusts during render).
   const [prevPath, setPrevPath] = useState(location.pathname);
   if (prevPath !== location.pathname) {
     setPrevPath(location.pathname);

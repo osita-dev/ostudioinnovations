@@ -15,7 +15,7 @@ round (details in `src/cinema/README.md`).
 ```
 src/
   cinema/          the reusable motion engine (no site content imports)
-    core/          CinemaProvider, SmoothScroll, PageTransition, IntroGate,
+    core/          CinemaProvider, SmoothScroll, ScrollReset, IntroGate,
                    Scrubber, Cursor, Overlays, ExpandTransition
     motion/        presets.ts (the only allowed motion numbers), Reveal,
                    SplitText, MagneticButton, TiltCard, useParallax

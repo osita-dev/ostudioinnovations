@@ -1,8 +1,8 @@
 /**
  * ExpandTransition — the stage's signature cut: a clicked project's image
  * grows from its row rect to fullscreen, the destination mounts underneath
- * (PageTransition fades plainly while we own the screen), then the overlay
- * fades away. Reduced motion skips straight to a plain navigation.
+ * plainly (the route curtain was removed), then the overlay fades away.
+ * Reduced motion skips straight to a plain navigation.
  */
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useAnimationControls } from "framer-motion";
@@ -26,8 +26,8 @@ export const ExpandTransition = () => {
   const [phase, setPhase] = useState<Phase>("idle");
   const handledRef = useRef<ExpandRequest | null>(null);
 
-  // Start the cut: park PageTransition's curtain (it fades plainly while the
-  // overlay owns the screen); reduced motion navigates instead, no overlay.
+  // Start the cut: flip transition mode so nothing else animates (the route
+  // curtain is gone); reduced motion navigates instead, no overlay.
   // The state flip is deferred to a timer so the effect body stays render-free.
   useEffect(() => {
     if (!request) {
@@ -71,15 +71,15 @@ export const ExpandTransition = () => {
     };
   }, [phase, request, controls, navigate]);
 
-  // The destination mounts after PageTransition's exit fade (durations.fast);
-  // wait it out, then reveal. A navigation during the wait reveals the same.
+  // The destination mounts immediately; hold one beat (durations.fast) on
+  // the covered screen, then reveal. A navigation during the wait reveals the same.
   useEffect(() => {
     if (phase !== "wait") return;
     const timer = window.setTimeout(() => setPhase("fade"), durations.fast * 1000);
     return () => window.clearTimeout(timer);
   }, [phase]);
 
-  // Fade the overlay away, then hand the screen back to PageTransition.
+  // Fade the overlay away to reveal the destination.
   useEffect(() => {
     if (phase !== "fade") return;
     let cancelled = false;

@@ -1,14 +1,15 @@
 /**
  * SiteLayout — composes the cinema shell around every route: smooth scroll
- * and film overlays, then Navbar → PageTransition → Footer. A skip
- * link leads to <main>; Suspense shows a dark minimal fallback while a
- * lazy route loads. Scroll reset lives in PageTransition.
+ * and film overlays, then Navbar → outlet → Footer. A skip link leads to
+ * <main>; Suspense shows a dark minimal fallback while a lazy route loads.
+ * Scroll reset lives in ScrollReset — the old route cut was removed.
  */
 import { Suspense } from "react";
+import { Outlet } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/cinema/core/SmoothScroll";
-import { PageTransition } from "@/cinema/core/PageTransition";
+import { ScrollReset } from "@/cinema/core/ScrollReset";
 import { ExpandTransition } from "@/cinema/core/ExpandTransition";
 import { Scrubber } from "@/cinema/core/Scrubber";
 import { FilmGrain } from "@/cinema/core/Overlays";
@@ -16,6 +17,7 @@ import { FilmGrain } from "@/cinema/core/Overlays";
 export function SiteLayout() {
   return (
     <SmoothScroll>
+      <ScrollReset />
       <div className="min-h-screen flex flex-col bg-background">
         <a
           href="#main-content"
@@ -25,7 +27,7 @@ export function SiteLayout() {
         </a>
         <FilmGrain />
         <Scrubber />
-        {/* Sits above the curtain and navbar: it owns the screen mid-expand. */}
+        {/* Sits above the navbar: it owns the screen mid-expand. */}
         <ExpandTransition />
         <Navbar />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
@@ -39,7 +41,7 @@ export function SiteLayout() {
               />
             }
           >
-            <PageTransition />
+            <Outlet />
           </Suspense>
         </main>
         <Footer />

@@ -43,6 +43,15 @@ export const stagger = {
   loose: 0.16,
 } as const;
 
+/** Typewriter cadence. char = seconds per character, space = the longer
+ *  breath at each word gap (keeps the typing human), caret = the blink
+ *  cycle of the thin gold caret. */
+export const typing = {
+  char: 0.04,
+  space: 0.1,
+  caret: 0.55,
+} as const;
+
 /** Default viewport settings for scroll reveals: fire once, at 30% visible. */
 export const viewport = {
   once: true,

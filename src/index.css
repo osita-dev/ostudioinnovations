@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,8 +13,10 @@
    5. White 62%         hsl(0 0% 62%)    secondary text
    6. Borders           white at 10% (inputs at 14%)
    7. Signature Gold    hsl(42.6 100% 42.5%)  ICONS + ONE HAIRLINE
-      ONLY — no gold text, no gold buttons.
-   Font: Inter only (300-700). Headings: weight 600, tracking -0.02em.
+      + the hero headline highlight (user-requested gold text).
+      No gold buttons.
+   Font: Science Gothic (100-900 variable, optical sizing auto).
+      Headings: weight 600, tracking -0.02em.
    ============================================================ */
 
 @layer base {
@@ -101,22 +103,24 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Science Gothic", sans-serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "slnt" 0, "wdth" 100, "CTRS" 0;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Science Gothic", sans-serif;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
-  /* Class names kept so existing pages don't break — both now resolve to Inter */
+  /* Class names kept so existing pages don't break — both now resolve to Science Gothic */
   .font-script {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Science Gothic", sans-serif;
   }
   .font-serif-display {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Science Gothic", sans-serif;
   }
   /* Was gold display text — now plain white (no gold text in the new brand) */
   .text-gold-gradient {
