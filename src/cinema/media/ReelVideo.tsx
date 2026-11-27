@@ -20,14 +20,14 @@ type ReelVideoProps = {
 };
 
 export function ReelVideo({ poster, alt, src, hoverPlay = false, className }: ReelVideoProps) {
-  const { reducedMotion, isTouch } = useCinema();
+  const { reducedMotion, isTouch, liteMode } = useCinema();
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [inView, setInView] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const wantsVideo = Boolean(src) && !reducedMotion && !failed;
+  const wantsVideo = Boolean(src) && !reducedMotion && !liteMode && !failed;
   // Touch has no hover: play while the poster is in view instead, so the
   // wall isn't static on phones (still paused off-screen and on reduced
   // motion, so no extra data or motion when it's turned off).

@@ -15,12 +15,12 @@ gsap.registerPlugin(ScrollTrigger);
 const LenisContext = createContext<RefObject<Lenis | null> | null>(null);
 
 export const SmoothScroll = ({ children }: { children: ReactNode }) => {
-  const { reducedMotion } = useCinema();
+  const { reducedMotion, liteMode } = useCinema();
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    if (reducedMotion) {
-      lenisRef.current = null; // native scroll under reduced motion
+    if (reducedMotion || liteMode) {
+      lenisRef.current = null; // native scroll under reduced motion / lite mode
       return;
     }
 
@@ -39,7 +39,7 @@ export const SmoothScroll = ({ children }: { children: ReactNode }) => {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, liteMode]);
 
   return <LenisContext.Provider value={lenisRef}>{children}</LenisContext.Provider>;
 };

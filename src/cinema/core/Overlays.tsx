@@ -7,9 +7,12 @@ import { motion, type Transition } from "framer-motion";
 import { useCinema } from "./CinemaProvider";
 import { durations, easings } from "../motion/presets";
 
-/** Full-screen SVG noise at 4% opacity; steps-animated, static when reduced. */
+/** Full-screen SVG noise at 4% opacity; steps-animated, static when reduced,
+ *  and gone entirely in lite mode (it repaints the whole viewport). */
 export const FilmGrain = () => {
-  const { reducedMotion } = useCinema();
+  const { reducedMotion, liteMode } = useCinema();
+
+  if (liteMode) return null;
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[90] overflow-hidden opacity-[0.04]">

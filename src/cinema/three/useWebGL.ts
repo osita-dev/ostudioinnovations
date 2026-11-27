@@ -26,7 +26,7 @@ export type WebGLGate = {
 };
 
 export function useWebGL(): WebGLGate {
-  const { reducedMotion, isLowPower } = useCinema();
+  const { reducedMotion, isLowPower, liteMode } = useCinema();
   const [webgl] = useState(detectWebGL);
   const [narrow, setNarrow] = useState(
     () => window.matchMedia(NARROW).matches
@@ -40,6 +40,6 @@ export function useWebGL(): WebGLGate {
     return () => query.removeEventListener("change", sync);
   }, []);
 
-  const allow3D = webgl && !reducedMotion && !isLowPower && !narrow;
+  const allow3D = webgl && !reducedMotion && !isLowPower && !liteMode && !narrow;
   return { webgl, allow3D };
 }
