@@ -8,6 +8,7 @@ import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Analytics } from "@/components/layout/Analytics";
 import { SmoothScroll } from "@/cinema/core/SmoothScroll";
 import { ScrollReset } from "@/cinema/core/ScrollReset";
 import { ExpandTransition } from "@/cinema/core/ExpandTransition";
@@ -18,6 +19,7 @@ export function SiteLayout() {
   return (
     <SmoothScroll>
       <ScrollReset />
+      <Analytics />
       <div className="min-h-screen flex flex-col bg-background">
         <a
           href="#main-content"
