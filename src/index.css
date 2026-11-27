@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -146,11 +145,10 @@
   .icon-gold {
     @apply text-brand-gold;
   }
-  /* Translucent panel — white at 5% over the near-black page */
+  /* Translucent panel — white at 8% (brand ceiling) over the page.
+     No backdrop blur: it re-painted every scroll frame on weak GPUs. */
   .glass {
-    background: hsl(0 0% 100% / 0.05);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: hsl(0 0% 100% / 0.08);
     border: 1px solid hsl(0 0% 100% / 0.1);
   }
   .tracking-widest-plus {

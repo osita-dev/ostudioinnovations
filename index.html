@@ -13,13 +13,28 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Google Analytics (GA4) — direct gtag, no GTM container needed -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P5GE30HDE4"></script>
+  <!-- Fonts: preconnect + parallel <link> (was a CSS @import, which forced
+       a serial round-trip before first paint). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Google Analytics (GA4) — queued immediately, loader fetched after
+       window load so gtag never competes with first paint. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-P5GE30HDE4');
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P5GE30HDE4';
+      document.head.appendChild(s);
+    });
   </script>
 
 </head>

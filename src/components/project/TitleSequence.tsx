@@ -38,7 +38,7 @@ export function TitleSequence({ project, service }: TitleSequenceProps) {
 
       <Link
         to="/portfolio"
-        className="absolute left-4 top-20 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3.5 py-2 text-xs text-foreground/80 backdrop-blur-md transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:left-6"
+        className="absolute left-4 top-20 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3.5 py-2 text-xs text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:left-6"
       >
         <ArrowLeft size={14} aria-hidden="true" /> Back to Portfolio
       </Link>

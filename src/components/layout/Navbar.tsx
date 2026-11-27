@@ -50,7 +50,7 @@ export function Navbar() {
           className={cn(
             "border-b transition-colors",
             scrolled
-              ? "border-border bg-background/90 backdrop-blur-md"
+              ? "border-border bg-background/90"
               : "border-transparent"
           )}
         >

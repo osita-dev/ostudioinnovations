@@ -46,7 +46,7 @@ export function DetailCTA({ service }: DetailCTAProps) {
       </section>
 
       {/* Phones: the same ask as a slim fixed bar. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-4 py-3 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-4 py-3 lg:hidden">
         <Button asChild size="lg" className="w-full rounded-full">
           <Link to={to}>
             {label} <ArrowRight className="ml-2" size={16} />
