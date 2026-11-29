@@ -147,7 +147,7 @@ const buildContentShells = async (): Promise<Shell[]> => {
           path: `/services/${row.slug}`,
           title: `${row.name} | O Studio Innovations`,
           description: truncate(row.tagline ?? "") || truncate(row.description) || "Six services, one studio at O Studio Innovations.",
-          image: abs(row.media_poster || seedService.get(row.slug)?.media?.poster, servicePoster(row.slug)),
+          image: abs(row.media_poster || seedService.get(row.slug as CategorySlug)?.media?.poster, servicePoster(row.slug)),
         }))
       : serviceCategories.map((service) => ({
           path: `/services/${service.slug}`,
