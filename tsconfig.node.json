@@ -14,6 +14,10 @@
     "moduleDetection": "force",
     "noEmit": true,
 
+    /* Scripts import the seed data files, which use the @/* alias. */
+    "baseUrl": ".",
+    "paths": { "@/*": ["./src/*"] },
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
@@ -23,5 +27,5 @@
     "noUncheckedSideEffectImports": true
   },
   
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "scripts"]
 }
